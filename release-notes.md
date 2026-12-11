@@ -3214,6 +3214,7 @@
 
 * add daily upstream sync workflow\n\nMirrors morluto/rea main into this fork once a day so the fork\nstays current even though upstream moves very fast. ([198bf5c](https://github.com/Fy191919/rea/commit/198bf5c4a6510f943ba8e305d11e4afb7872b241))
 * **hooks:** check the advertised-schema summary before pushing source changes ([#15428](https://github.com/Fy191919/rea/issues/15428)) ([866ff01](https://github.com/Fy191919/rea/commit/866ff0104f26dbed9c2efad3b3428ced7a33f3c9))
+* make sync workflow survive mirror ([2f2fe53](https://github.com/Fy191919/rea/commit/2f2fe533bb5121b94067618e82b5d5805ecc917c))
 * **test-selection:** run every portable test when error classification changes ([#15705](https://github.com/Fy191919/rea/issues/15705)) ([df081bf](https://github.com/Fy191919/rea/commit/df081bf7ac61538275ebe28e46e8d00d38910dd6))
 * **website:** refresh the contributor list weekly ([#17116](https://github.com/Fy191919/rea/issues/17116)) ([bce9e5d](https://github.com/Fy191919/rea/commit/bce9e5dbe97f20d21c818b7a595d34dfe569ed56))
 
