@@ -1,8 +1,8 @@
 name: Sync fork with upstream
 
 on:
+  # UTC 19:00 = 北京时间 03:00
   schedule:
-    # UTC 19:00 = 北京时间 03:00
     - cron: '0 19 * * *'
   workflow_dispatch:
 
@@ -24,14 +24,28 @@ jobs:
           fetch-depth: 1
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Hard mirror to upstream
+      - name: Save this workflow
+        run: cp .github/workflows/sync-upstream.yml /tmp/sync-upstream.yml
+
+      - name: Mirror upstream
         run: |
           git remote add upstream https://github.com/morluto/rea.git
           git fetch --depth=1 upstream main
           git reset --hard FETCH_HEAD
 
-      - name: Push to fork
+      - name: Restore this workflow
+        run: |
+          mkdir -p .github/workflows
+          cp /tmp/sync-upstream.yml .github/workflows/sync-upstream.yml
+
+      - name: Commit and push
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git push --force origin main
+          git add -f .github/workflows/sync-upstream.yml
+          if git diff --cached --quiet; then
+            echo "no change needed"
+          else
+            git commit -m "ci: keep upstream sync workflow"
+            git push --force origin main
+          fi
